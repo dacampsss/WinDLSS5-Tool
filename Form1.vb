@@ -1,5 +1,9 @@
 ﻿Public Class Form1
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles SettingsBtn.Click
+  Private Sub AddBtn_Click(sender As Object, e As EventArgs) Handles AddBtn.Click
+    AddGameDialog.ShowDialog()
+  End Sub
 
-    End Sub
+  Private Sub ScanBtn_Click(sender As Object, e As EventArgs) Handles ScanBtn.Click
+    ScanningGames.Show()
+  End Sub
 End Class
