@@ -1,4 +1,6 @@
-﻿Public Class Form1
+﻿Imports System.Data.SQLite
+
+Public Class Form1
   Private Sub AddBtn_Click(sender As Object, e As EventArgs) Handles AddBtn.Click
     AddGameDialog.ShowDialog()
   End Sub

@@ -1,4 +1,4 @@
-﻿Public Class Helpers
+﻿Public Class Utils
 
   ''' <summary>
   ''' Executes a PowerShell command or script and returns the output

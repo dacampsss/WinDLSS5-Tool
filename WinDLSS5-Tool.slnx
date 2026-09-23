@@ -1,3 +1,9 @@
 <Solution>
-  <Project Path="WinDLSS5-Tool.vbproj" Id="be0070c0-a1f3-4dd2-8c37-7a149ef0cd95" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="WinDLSS5-Tool.vbproj" Id="be0070c0-a1f3-4dd2-8c37-7a149ef0cd95">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
 </Solution>

@@ -1,7 +1,7 @@
 ﻿Imports System.IO
 
 Public Class Game
-  Private Property Id As UInteger
+  Public ReadOnly Property Id As UInteger
   Public Property Name As String
   Public Property Directory As Path
   Public Property TargetExe As String

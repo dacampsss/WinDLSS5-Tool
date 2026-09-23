@@ -1,7 +1,7 @@
 ﻿Imports System.IO
 Imports System.Text.RegularExpressions
 Imports System.Windows.Forms
-Imports WinDLSS5_Tool.Helpers
+Imports WinDLSS5_Tool.Utils
 
 Public Class ScanningGames
 
@@ -60,6 +60,8 @@ Public Class ScanningGames
   ' --- EVENT FUNCTIONS BELOW ---
   Private Sub ScanningGames_Load(sender As Object, e As EventArgs) Handles MyBase.Load
     ScanSteamGames()
+
+    GraphicsAPI.GetAll()
   End Sub
 
   ''' <summary>

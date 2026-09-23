@@ -1,5 +1,5 @@
 ﻿Public Class Method
-  Public ReadOnly Property Id As UInteger
+  Public ReadOnly Property Id As Byte
   Private Property Name As String
   Private Property Author As String
   Private Property Description As String
@@ -8,19 +8,19 @@
   Private Property CreationDate As Date
   Private Property LastUpdated As Date
 
-  Public Sub New(id As UInteger)
+  Private Shared ReadOnly Db As New DBHelper("Method")
+
+  Public Sub New(id As Byte)
     ' Initialize the Method class
 
-    DBHelper.SetWorkingTable("Method")
-
     Try
-      _setName(DBHelper.GetField_str("name", id))
-      _setAuthor(DBHelper.GetField_str("author", id))
-      _setDescription(DBHelper.GetField_str("description", id))
-      _setHomepage(DBHelper.GetField_str("homepage", id))
-      _setLicense(DBHelper.GetField_str("license", id))
-      _setCreationDate(Date.Parse(DBHelper.GetField_str("creation_date", id)))
-      _setLastUpdated(Date.Parse(DBHelper.GetField_str("last_updated", id)))
+      _setName(Db.GetField_str("name", id))
+      _setAuthor(Db.GetField_str("author", id))
+      _setDescription(Db.GetField_str("description", id))
+      _setHomepage(Db.GetField_str("homepage", id))
+      _setLicense(Db.GetField_str("license", id))
+      _setCreationDate(Date.Parse(Db.GetField_str("creation_date", id)))
+      _setLastUpdated(Date.Parse(Db.GetField_str("last_updated", id)))
       Me.Id = id
     Catch ex As Exception
       MsgBox(ex.Message, MsgBoxStyle.Critical, "Erro")
