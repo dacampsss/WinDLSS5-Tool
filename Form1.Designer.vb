@@ -30,11 +30,11 @@ Partial Class Form1
         Me.ScanBtn = New System.Windows.Forms.Button()
         Me.SplitContainer2 = New System.Windows.Forms.SplitContainer()
         Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ImageList1 = New System.Windows.Forms.ImageList(Me.components)
         Me.GameSettingsBtn = New System.Windows.Forms.Button()
         Me.AddGameDialog = New System.Windows.Forms.FolderBrowserDialog()
-        Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SplitContainer1.Panel1.SuspendLayout()
         Me.SplitContainer1.Panel2.SuspendLayout()
@@ -70,6 +70,7 @@ Partial Class Form1
         'SettingsBtn
         '
         resources.ApplyResources(Me.SettingsBtn, "SettingsBtn")
+        Me.SettingsBtn.BackgroundImage = Global.WinDLSS5_Tool.My.Resources.Resources.settings
         Me.SettingsBtn.Name = "SettingsBtn"
         Me.SettingsBtn.UseVisualStyleBackColor = True
         '
@@ -113,6 +114,14 @@ Partial Class Form1
         Me.ListView1.UseCompatibleStateImageBehavior = False
         Me.ListView1.View = System.Windows.Forms.View.Details
         '
+        'ColumnHeader1
+        '
+        resources.ApplyResources(Me.ColumnHeader1, "ColumnHeader1")
+        '
+        'ColumnHeader2
+        '
+        resources.ApplyResources(Me.ColumnHeader2, "ColumnHeader2")
+        '
         'ImageList1
         '
         Me.ImageList1.ImageStream = CType(resources.GetObject("ImageList1.ImageStream"), System.Windows.Forms.ImageListStreamer)
@@ -130,14 +139,6 @@ Partial Class Form1
         Me.AddGameDialog.RootFolder = System.Environment.SpecialFolder.MyComputer
         Me.AddGameDialog.SelectedPath = Global.WinDLSS5_Tool.My.MySettings.Default.LastGamePath
         Me.AddGameDialog.ShowNewFolderButton = False
-        '
-        'ColumnHeader1
-        '
-        resources.ApplyResources(Me.ColumnHeader1, "ColumnHeader1")
-        '
-        'ColumnHeader2
-        '
-        resources.ApplyResources(Me.ColumnHeader2, "ColumnHeader2")
         '
         'Form1
         '
