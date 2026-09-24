@@ -43,6 +43,7 @@ Partial Class ScanningGames
         Me.ClientSize = New System.Drawing.Size(435, 315)
         Me.ControlBox = False
         Me.Controls.Add(Me.ProgressBar1)
+        Me.Cursor = System.Windows.Forms.Cursors.WaitCursor
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.MaximizeBox = False
         Me.MinimizeBox = False

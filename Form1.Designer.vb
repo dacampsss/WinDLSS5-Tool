@@ -33,6 +33,8 @@ Partial Class Form1
         Me.ImageList1 = New System.Windows.Forms.ImageList(Me.components)
         Me.GameSettingsBtn = New System.Windows.Forms.Button()
         Me.AddGameDialog = New System.Windows.Forms.FolderBrowserDialog()
+        Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SplitContainer1.Panel1.SuspendLayout()
         Me.SplitContainer1.Panel2.SuspendLayout()
@@ -94,8 +96,11 @@ Partial Class Form1
         '
         'ListView1
         '
+        Me.ListView1.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2})
         resources.ApplyResources(Me.ListView1, "ListView1")
         Me.ListView1.FullRowSelect = True
+        Me.ListView1.GridLines = True
+        Me.ListView1.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable
         Me.ListView1.HideSelection = False
         Me.ListView1.Items.AddRange(New System.Windows.Forms.ListViewItem() {CType(resources.GetObject("ListView1.Items"), System.Windows.Forms.ListViewItem), CType(resources.GetObject("ListView1.Items1"), System.Windows.Forms.ListViewItem), CType(resources.GetObject("ListView1.Items2"), System.Windows.Forms.ListViewItem)})
         Me.ListView1.LargeImageList = Me.ImageList1
@@ -106,7 +111,7 @@ Partial Class Form1
         Me.ListView1.Sorting = System.Windows.Forms.SortOrder.Ascending
         Me.ListView1.TileSize = New System.Drawing.Size(280, 32)
         Me.ListView1.UseCompatibleStateImageBehavior = False
-        Me.ListView1.View = System.Windows.Forms.View.Tile
+        Me.ListView1.View = System.Windows.Forms.View.Details
         '
         'ImageList1
         '
@@ -125,6 +130,14 @@ Partial Class Form1
         Me.AddGameDialog.RootFolder = System.Environment.SpecialFolder.MyComputer
         Me.AddGameDialog.SelectedPath = Global.WinDLSS5_Tool.My.MySettings.Default.LastGamePath
         Me.AddGameDialog.ShowNewFolderButton = False
+        '
+        'ColumnHeader1
+        '
+        resources.ApplyResources(Me.ColumnHeader1, "ColumnHeader1")
+        '
+        'ColumnHeader2
+        '
+        resources.ApplyResources(Me.ColumnHeader2, "ColumnHeader2")
         '
         'Form1
         '
@@ -155,4 +168,6 @@ Partial Class Form1
     Friend WithEvents ListView1 As ListView
     Friend WithEvents GameSettingsBtn As Button
     Friend WithEvents AddGameDialog As FolderBrowserDialog
+    Friend WithEvents ColumnHeader1 As ColumnHeader
+    Friend WithEvents ColumnHeader2 As ColumnHeader
 End Class

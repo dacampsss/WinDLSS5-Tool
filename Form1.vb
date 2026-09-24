@@ -6,6 +6,10 @@ Public Class Form1
   End Sub
 
   Private Sub ScanBtn_Click(sender As Object, e As EventArgs) Handles ScanBtn.Click
-    ScanningGames.Show()
+    ScanningGames.ShowDialog()
+  End Sub
+
+  Private Sub GameSettingsBtn_Click(sender As Object, e As EventArgs) Handles GameSettingsBtn.Click
+    GameOptions.Show()
   End Sub
 End Class

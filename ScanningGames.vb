@@ -59,8 +59,9 @@ Public Class ScanningGames
 
   ' --- EVENT FUNCTIONS BELOW ---
   Private Sub ScanningGames_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-    ScanSteamGames()
+    Form1.Enabled = False
 
+    ScanSteamGames()
     GraphicsAPI.GetAll()
   End Sub
 
@@ -71,5 +72,9 @@ Public Class ScanningGames
     If e.KeyCode = Keys.Escape Then
       Me.Close()
     End If
+  End Sub
+
+  Private Sub ScanningGames_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+    Form1.Enabled = True
   End Sub
 End Class
