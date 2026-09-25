@@ -2,6 +2,41 @@
 
 Public Class Form1
 
+  ' CUSTOM HOOKS
+
+  Private Sub LocaleFixes()
+    Dim formStrings = LocaleHelper.CurrentLocale("Form1")
+
+    ' -- WARNING MOD RISKS
+    If LocaleHelper.CurrentLocale.ContainsKey("OokiiDialogs") Then
+      Dim dlgStrings = LocaleHelper.CurrentLocale("OokiiDialogs")
+
+      WarningModRisks.Content = dlgStrings("WarningModRisks")
+      WarningModRisksBtn1.Text = dlgStrings("WarningModRisksBtn1")
+      WarningModRisksBtn2.Text = dlgStrings("WarningModRisksBtn2")
+      WarningModRisks.MainInstruction = dlgStrings("WarningModRisksInstruction")
+    End If
+
+    ' -- MAIN TABLE
+    ColumnHeader1.Text = formStrings("ColumnHeader1")
+  End Sub
+
+  ' WINDOW EVENTS
+
+  Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    ' Para testar Espanhol (Espanha)
+    Globalization.CultureInfo.CurrentUICulture = New Globalization.CultureInfo("es-ES")
+
+    LocaleHelper.LoadLocale(Me)
+    LocaleFixes()
+
+    If My.Settings.ReminderModRisks = True Then
+      WarningModRisks.ShowDialog()
+    End If
+  End Sub
+
+  ' COMPONENT EVENTS
+
   Private Sub AddBtn_Click(sender As Object, e As EventArgs) Handles AddBtn.Click
     AddGameDialog.ShowDialog()
   End Sub
@@ -14,24 +49,9 @@ Public Class Form1
     GameOptions.Show()
   End Sub
 
-  Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-    ' Para testar Espanhol (Espanha)
-    Globalization.CultureInfo.CurrentUICulture = New Globalization.CultureInfo("es-ES")
-
-    LocaleHelper.LoadLocale(Me)
-
-    If My.Settings.ReminderModRisks = True Then
-      WarningModRisks.Show()
-    End If
-  End Sub
-
   Private Sub WarningModRisks_ButtonClicked(sender As Object, e As Ookii.Dialogs.WinForms.TaskDialogItemClickedEventArgs) Handles WarningModRisks.ButtonClicked
     If e.Item Is WarningModRisksBtn2 Then
       My.Settings.ReminderModRisks = False
     End If
-  End Sub
-
-  Private Sub WarningModRisks_Created(sender As Object, e As EventArgs) Handles WarningModRisks.Created
-    LocaleHelper.LoadLocale(Me)
   End Sub
 End Class

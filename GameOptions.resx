@@ -1492,6 +1492,41 @@
         sSN4zx4XbvD/A9jfK7uRypSvkKoAAAAASUVORK5CYII=
 </value>
   </data>
+  <data name="SymbolicModeTooltipIcn.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
   <metadata name="GameFolderBrowser.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>

@@ -1,7 +1,7 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class LocaleHelper
-  Private Shared Property CurrentLocale As Dictionary(Of String, Object)
+  Shared Property CurrentLocale As Dictionary(Of String, Object)
 
   ''' <summary>
   ''' Loads the locale data from a JSON file based on the user's settings or system locale, and applies it to the controls of the given root control. If no matching file is found, it defaults to English ("en").
@@ -35,7 +35,6 @@ Public Class LocaleHelper
       localeData = JsonHelper.JsonToDictionary(localePath)
     End If
     ' --- Trecho que recorta o segmento adequado do json para o formulário designado ---
-
     If localeData.ContainsKey(root.Name) Then
       Dim formSpecificData = Newtonsoft.Json.JsonConvert.DeserializeObject(Of Dictionary(Of String, Object))(localeData(root.Name).ToString())
 
@@ -46,6 +45,10 @@ Public Class LocaleHelper
 
     CurrentLocale = localeData
     'ApplyLocale(root, localeData)
+  End Sub
+
+  Private Shared Sub OokiiLocalize()
+
   End Sub
 
   ''' <summary>

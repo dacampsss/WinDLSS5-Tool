@@ -77,6 +77,9 @@ Partial Class GameOptions
         Me.BottomBtn3 = New System.Windows.Forms.Button()
         Me.BottomBtn1 = New System.Windows.Forms.Button()
         Me.BottomBtn2 = New System.Windows.Forms.Button()
+        Me.SymbolicModeTrigger = New System.Windows.Forms.CheckBox()
+        Me.FlowLayoutPanel7 = New System.Windows.Forms.FlowLayoutPanel()
+        Me.SymbolicModeTooltipIcn = New System.Windows.Forms.PictureBox()
         CType(Me.GameIcon, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GameDataGroup.SuspendLayout()
         Me.TableLayoutPanel1.SuspendLayout()
@@ -102,6 +105,8 @@ Partial Class GameOptions
         CType(Me.ModdingTooltipIcn, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.TableLayoutPanel8.SuspendLayout()
         Me.TableLayoutPanel9.SuspendLayout()
+        Me.FlowLayoutPanel7.SuspendLayout()
+        CType(Me.SymbolicModeTooltipIcn, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'GameIcon
@@ -460,10 +465,11 @@ Partial Class GameOptions
         Me.FlowLayoutPanel1.AutoSize = True
         Me.FlowLayoutPanel1.Controls.Add(Me.GameDataGroup)
         Me.FlowLayoutPanel1.Controls.Add(Me.ModdingDataGroup)
+        Me.FlowLayoutPanel1.Controls.Add(Me.FlowLayoutPanel7)
         Me.FlowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown
         Me.FlowLayoutPanel1.Location = New System.Drawing.Point(12, 117)
         Me.FlowLayoutPanel1.Name = "FlowLayoutPanel1"
-        Me.FlowLayoutPanel1.Size = New System.Drawing.Size(603, 248)
+        Me.FlowLayoutPanel1.Size = New System.Drawing.Size(603, 270)
         Me.FlowLayoutPanel1.TabIndex = 4
         '
         'ModdingDataGroup
@@ -782,6 +788,40 @@ Partial Class GameOptions
         Me.BottomBtn2.UseVisualStyleBackColor = True
         Me.BottomBtn2.Visible = False
         '
+        'SymbolicModeTrigger
+        '
+        Me.SymbolicModeTrigger.AutoSize = True
+        Me.SymbolicModeTrigger.Location = New System.Drawing.Point(7, 3)
+        Me.SymbolicModeTrigger.Margin = New System.Windows.Forms.Padding(7, 3, 0, 3)
+        Me.SymbolicModeTrigger.Name = "SymbolicModeTrigger"
+        Me.SymbolicModeTrigger.Size = New System.Drawing.Size(139, 17)
+        Me.SymbolicModeTrigger.TabIndex = 5
+        Me.SymbolicModeTrigger.Text = "Modo de Link Simbólico"
+        Me.SymbolicModeTrigger.UseVisualStyleBackColor = True
+        '
+        'FlowLayoutPanel7
+        '
+        Me.FlowLayoutPanel7.AutoSize = True
+        Me.FlowLayoutPanel7.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
+        Me.FlowLayoutPanel7.Controls.Add(Me.SymbolicModeTrigger)
+        Me.FlowLayoutPanel7.Controls.Add(Me.SymbolicModeTooltipIcn)
+        Me.FlowLayoutPanel7.Location = New System.Drawing.Point(3, 244)
+        Me.FlowLayoutPanel7.Name = "FlowLayoutPanel7"
+        Me.FlowLayoutPanel7.Size = New System.Drawing.Size(162, 23)
+        Me.FlowLayoutPanel7.TabIndex = 6
+        '
+        'SymbolicModeTooltipIcn
+        '
+        Me.SymbolicModeTooltipIcn.Anchor = System.Windows.Forms.AnchorStyles.Right
+        Me.SymbolicModeTooltipIcn.Image = CType(resources.GetObject("SymbolicModeTooltipIcn.Image"), System.Drawing.Image)
+        Me.SymbolicModeTooltipIcn.Location = New System.Drawing.Point(146, 3)
+        Me.SymbolicModeTooltipIcn.Margin = New System.Windows.Forms.Padding(0)
+        Me.SymbolicModeTooltipIcn.Name = "SymbolicModeTooltipIcn"
+        Me.SymbolicModeTooltipIcn.Size = New System.Drawing.Size(16, 16)
+        Me.SymbolicModeTooltipIcn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.SymbolicModeTooltipIcn.TabIndex = 6
+        Me.SymbolicModeTooltipIcn.TabStop = False
+        '
         'GameOptions
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -822,6 +862,7 @@ Partial Class GameOptions
         Me.FlowLayoutPanel2.PerformLayout()
         CType(Me.PathTooltipIcn, System.ComponentModel.ISupportInitialize).EndInit()
         Me.FlowLayoutPanel1.ResumeLayout(False)
+        Me.FlowLayoutPanel1.PerformLayout()
         Me.ModdingDataGroup.ResumeLayout(False)
         Me.ModdingDataGroup.PerformLayout()
         Me.TableLayoutPanel7.ResumeLayout(False)
@@ -837,6 +878,9 @@ Partial Class GameOptions
         Me.TableLayoutPanel8.ResumeLayout(False)
         Me.TableLayoutPanel9.ResumeLayout(False)
         Me.TableLayoutPanel9.PerformLayout()
+        Me.FlowLayoutPanel7.ResumeLayout(False)
+        Me.FlowLayoutPanel7.PerformLayout()
+        CType(Me.SymbolicModeTooltipIcn, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -896,4 +940,7 @@ Partial Class GameOptions
   Friend WithEvents DgVoodooLabel As Label
   Friend WithEvents DgVoodooTooltipIcn As PictureBox
   Friend WithEvents DgVoodooField As ComboBox
+    Friend WithEvents SymbolicModeTrigger As CheckBox
+    Friend WithEvents FlowLayoutPanel7 As FlowLayoutPanel
+    Friend WithEvents SymbolicModeTooltipIcn As PictureBox
 End Class

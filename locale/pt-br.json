@@ -1,3 +1,26 @@
 {
-
+  "Form1": {
+    "ScanBtn": "Escanear jogos",
+    "GameSettingsBtn": "Opções do jogo...",
+    "ColumnHeader1": "Jogo/Aplicação"
+  },
+  "GameOptions": {
+    "ChangeIconBtn": "Alterar ícone...",
+    "GameDataGroup": "Dados do jogo",
+    "APILabel": "API de gráficos:",
+    "TargetLabel": "Executável:",
+    "NameLabel": "Nome:",
+    "ArchLabel": "Arquitetura:",
+    "PathLabel": "Diretório de instalação:",
+    "ModdingDataGroup": "Dados da modificação",
+    "Label10": "Versão do DLSS:",
+    "ModdingLabel": "Modificação a utilizar:",
+    "Label9": "Versão:"
+  },
+  "OokiiDialogs": {
+    "WarningModRisks": "Não podemos garantir a segurança das modificações aqui distribuídas, em especial para uso em jogos online multiplayer. É possível que sistemas de anticheat bloqueiem o funcionamento de tais ferramentas ou mesmo punam jogadores pelo seu uso, o que foge à alçada desta ferramenta, que tem por finalidade apenas distribuir, aplicar e gerenciar métodos não oficiais de ativação do DLSS 5 em jogos para PC que utilizam diversas tecnologias gráficas.",
+    "WarningModRisksBtn1": "Compreendo e me certifico dos riscos",
+    "WarningModRisksBtn2": "Compreendo e me certifico dos riscos; não exibir novamente",
+    "WarningModRisksInstruction": "Atenção: evite utilizar em jogos online"
+  }
 }
