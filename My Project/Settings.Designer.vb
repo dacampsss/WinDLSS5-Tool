@@ -65,6 +65,30 @@ Namespace My
                 Me("LastGamePath") = value
             End Set
         End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property Locale() As String
+            Get
+                Return CType(Me("Locale"),String)
+            End Get
+            Set
+                Me("Locale") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property ReminderModRisks() As Boolean
+            Get
+                Return CType(Me("ReminderModRisks"),Boolean)
+            End Get
+            Set
+                Me("ReminderModRisks") = value
+            End Set
+        End Property
     End Class
 End Namespace
 

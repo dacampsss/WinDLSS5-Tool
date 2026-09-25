@@ -75,6 +75,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="Ookii.Dialogs.WinForms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=66aa232afad40158, processorArchitecture=MSIL">
       <HintPath>packages\Ookii.Dialogs.WinForms.4.0.0\lib\net462\Ookii.Dialogs.WinForms.dll</HintPath>
     </Reference>
@@ -130,6 +133,8 @@
     <Compile Include="classes\DBHelper.vb" />
     <Compile Include="classes\Game.vb" />
     <Compile Include="classes\GraphicsAPI.vb" />
+    <Compile Include="classes\JsonHelper.vb" />
+    <Compile Include="classes\LocaleHelper.vb" />
     <Compile Include="classes\Method.vb" />
     <Compile Include="classes\MethodRelease.vb" />
     <Compile Include="GameOptions.Designer.vb">
@@ -197,6 +202,12 @@
     <Content Include="img\options.png" />
     <Content Include="x64\SQLite.Interop.dll" />
     <None Include=".editorconfig" />
+    <Content Include="locale\en.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="locale\pt-br.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <None Include="My Project\app.manifest" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>

@@ -1,9 +1,9 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Form1
-    Inherits System.Windows.Forms.Form
+  Inherits System.Windows.Forms.Form
 
-    'Descartar substituições de formulário para limpar a lista de componentes.
-    <System.Diagnostics.DebuggerNonUserCode()>
+  'Descartar substituições de formulário para limpar a lista de componentes.
+  <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -35,6 +35,9 @@ Partial Class Form1
         Me.ImageList1 = New System.Windows.Forms.ImageList(Me.components)
         Me.GameSettingsBtn = New System.Windows.Forms.Button()
         Me.AddGameDialog = New System.Windows.Forms.FolderBrowserDialog()
+        Me.WarningModRisks = New Ookii.Dialogs.WinForms.TaskDialog(Me.components)
+        Me.WarningModRisksBtn1 = New Ookii.Dialogs.WinForms.TaskDialogButton(Me.components)
+        Me.WarningModRisksBtn2 = New Ookii.Dialogs.WinForms.TaskDialogButton(Me.components)
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SplitContainer1.Panel1.SuspendLayout()
         Me.SplitContainer1.Panel2.SuspendLayout()
@@ -140,6 +143,21 @@ Partial Class Form1
         Me.AddGameDialog.SelectedPath = Global.WinDLSS5_Tool.My.MySettings.Default.LastGamePath
         Me.AddGameDialog.ShowNewFolderButton = False
         '
+        'WarningModRisks
+        '
+        Me.WarningModRisks.Buttons.Add(Me.WarningModRisksBtn1)
+        Me.WarningModRisks.Buttons.Add(Me.WarningModRisksBtn2)
+        Me.WarningModRisks.ButtonStyle = Ookii.Dialogs.WinForms.TaskDialogButtonStyle.CommandLinksNoIcon
+        resources.ApplyResources(Me.WarningModRisks, "WarningModRisks")
+        '
+        'WarningModRisksBtn1
+        '
+        resources.ApplyResources(Me.WarningModRisksBtn1, "WarningModRisksBtn1")
+        '
+        'WarningModRisksBtn2
+        '
+        resources.ApplyResources(Me.WarningModRisksBtn2, "WarningModRisksBtn2")
+        '
         'Form1
         '
         resources.ApplyResources(Me, "$this")
@@ -171,4 +189,7 @@ Partial Class Form1
     Friend WithEvents AddGameDialog As FolderBrowserDialog
     Friend WithEvents ColumnHeader1 As ColumnHeader
     Friend WithEvents ColumnHeader2 As ColumnHeader
+    Friend WithEvents WarningModRisks As Ookii.Dialogs.WinForms.TaskDialog
+    Friend WithEvents WarningModRisksBtn1 As Ookii.Dialogs.WinForms.TaskDialogButton
+    Friend WithEvents WarningModRisksBtn2 As Ookii.Dialogs.WinForms.TaskDialogButton
 End Class

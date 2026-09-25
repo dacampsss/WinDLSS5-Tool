@@ -350,7 +350,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAACE
-        CAAAAk1TRnQBSQFMAwEBAAFYAQABWAEAARABAAEQAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMA
+        CAAAAk1TRnQBSQFMAwEBAAGAAQABgAEAARABAAEQAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMA
         AUADAAEQAwABAQEAAQgGAAEEGAABgAIAAYADAAKAAQABgAMAAYABAAGAAQACgAIAA8ABAAHAAdwBwAEA
         AfABygGmAQABMwUAATMBAAEzAQABMwEAAjMCAAMWAQADHAEAAyIBAAMpAQADVQEAA00BAANCAQADOQEA
         AYABfAH/AQACUAH/AQABkwEAAdYBAAH/AewBzAEAAcYB1gHvAQAB1gLnAQABkAGpAa0CAAH/ATMDAAFm
@@ -527,6 +527,29 @@
   <metadata name="AddGameDialog.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>128, 17</value>
   </metadata>
+  <metadata name="WarningModRisks.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>269, 17</value>
+  </metadata>
+  <data name="WarningModRisksBtn1.Text" xml:space="preserve">
+    <value>Compreendo e me certifico dos riscos</value>
+  </data>
+  <data name="WarningModRisksBtn2.Text" xml:space="preserve">
+    <value>Compreendo e me certifico dos riscos; não exibir novamente</value>
+  </data>
+  <data name="WarningModRisks.Content" xml:space="preserve">
+    <value>Não podemos garantir a segurança das modificações aqui distribuídas, em especial para uso em jogos online multiplayer. É possível que sistemas de anticheat bloqueiem o funcionamento de tais ferramentas ou mesmo punam jogadores pelo seu uso, 
+o que foge à alçada desta ferramenta, que tem por finalidade apenas distribuir, aplicar e gerenciar métodos não oficiais de ativação do DLSS 5 em jogos para PC que utilizam diversas tecnologias gráficas.</value>
+  </data>
+  <assembly alias="Ookii.Dialogs.WinForms" name="Ookii.Dialogs.WinForms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=66aa232afad40158" />
+  <data name="WarningModRisks.MainIcon" type="Ookii.Dialogs.WinForms.TaskDialogIcon, Ookii.Dialogs.WinForms">
+    <value>Warning</value>
+  </data>
+  <data name="WarningModRisks.MainInstruction" xml:space="preserve">
+    <value>Atenção: evite utilizar em jogos online</value>
+  </data>
+  <data name="WarningModRisks.WindowTitle" xml:space="preserve">
+    <value>  </value>
+  </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
@@ -571,6 +594,24 @@
   </data>
   <data name="&gt;&gt;AddGameDialog.Type" xml:space="preserve">
     <value>System.Windows.Forms.FolderBrowserDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;WarningModRisks.Name" xml:space="preserve">
+    <value>WarningModRisks</value>
+  </data>
+  <data name="&gt;&gt;WarningModRisks.Type" xml:space="preserve">
+    <value>Ookii.Dialogs.WinForms.TaskDialog, Ookii.Dialogs.WinForms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=66aa232afad40158</value>
+  </data>
+  <data name="&gt;&gt;WarningModRisksBtn1.Name" xml:space="preserve">
+    <value>WarningModRisksBtn1</value>
+  </data>
+  <data name="&gt;&gt;WarningModRisksBtn1.Type" xml:space="preserve">
+    <value>Ookii.Dialogs.WinForms.TaskDialogButton, Ookii.Dialogs.WinForms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=66aa232afad40158</value>
+  </data>
+  <data name="&gt;&gt;WarningModRisksBtn2.Name" xml:space="preserve">
+    <value>WarningModRisksBtn2</value>
+  </data>
+  <data name="&gt;&gt;WarningModRisksBtn2.Type" xml:space="preserve">
+    <value>Ookii.Dialogs.WinForms.TaskDialogButton, Ookii.Dialogs.WinForms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=66aa232afad40158</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>Form1</value>
