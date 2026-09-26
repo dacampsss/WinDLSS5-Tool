@@ -143,6 +143,12 @@
     <Compile Include="GameOptions.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="tooltips\GamePathTooltip.Designer.vb">
+      <DependentUpon>GamePathTooltip.vb</DependentUpon>
+    </Compile>
+    <Compile Include="tooltips\GamePathTooltip.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Utils.vb" />
     <Compile Include="ScanningGames.Designer.vb">
       <DependentUpon>ScanningGames.vb</DependentUpon>
@@ -189,6 +195,9 @@
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="tooltips\GamePathTooltip.resx">
+      <DependentUpon>GamePathTooltip.vb</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Content Include="database.sqlite3">
@@ -197,9 +206,18 @@
     <Content Include="e_sqlite3.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="img\add.png" />
-    <Content Include="img\example-game.png" />
-    <Content Include="img\options.png" />
+    <Content Include="img\add.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\example-game.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\info.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\options.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="x64\SQLite.Interop.dll" />
     <None Include=".editorconfig" />
     <Content Include="locale\en.json">
@@ -223,7 +241,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="img\settings.png" />
+    <Content Include="img\settings.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

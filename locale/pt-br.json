@@ -15,7 +15,9 @@
     "ModdingDataGroup": "Dados da modificação",
     "Label10": "Versão do DLSS:",
     "ModdingLabel": "Modificação a utilizar:",
-    "Label9": "Versão:"
+    "Label9": "Versão:",
+    "hardcoded:EnterEditing": "Entrar no Modo de Edição",
+    "hardcoded:ExitEditing": "Sair do Modo de Edição"
   },
   "OokiiDialogs": {
     "WarningModRisks": "Não podemos garantir a segurança das modificações aqui distribuídas, em especial para uso em jogos online multiplayer. É possível que sistemas de anticheat bloqueiem o funcionamento de tais ferramentas ou mesmo punam jogadores pelo seu uso, o que foge à alçada desta ferramenta, que tem por finalidade apenas distribuir, aplicar e gerenciar métodos não oficiais de ativação do DLSS 5 em jogos para PC que utilizam diversas tecnologias gráficas.",

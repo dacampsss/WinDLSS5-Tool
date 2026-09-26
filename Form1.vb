@@ -4,10 +4,13 @@ Public Class Form1
 
   ' CUSTOM HOOKS
 
+  ''' <summary>
+  ''' Applies custom localization fixes for specific components that are not automatically handled by the LocaleHelper.
+  ''' </summary>
   Private Sub LocaleFixes()
     Dim formStrings = LocaleHelper.CurrentLocale("Form1")
 
-    ' -- WARNING MOD RISKS
+    ' -- WARNING MOD RISKS LOCALIZATION
     If LocaleHelper.CurrentLocale.ContainsKey("OokiiDialogs") Then
       Dim dlgStrings = LocaleHelper.CurrentLocale("OokiiDialogs")
 

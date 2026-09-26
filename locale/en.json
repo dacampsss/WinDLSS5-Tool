@@ -16,7 +16,9 @@
     "Label10": "DLSS Version:",
     "ModdingLabel": "Mod to use:",
     "Label9": "Version:",
-    "SymbolicModeTrigger": "Symbolic Link Mode"
+    "SymbolicModeTrigger": "Symbolic Link Mode",
+    "hardcoded:EnterEditing": "Enter Editing Mode",
+    "hardcoded:ExitEditing": "Exit Editing Mode"
   },
   "OokiiDialogs": {
     "WarningModRisks": "We cannot guarantee the safety of the modifications here distributed, specially for the usage in online multiplayer games. It is possible that anticheat systems block the operation of these tools or even punish players for their usage, which runs out of the responsibility of this tool, that have as its goal to distribute, manage and apply non oficcial methods of DLSS 5 activation in PC games that utilize a variety of graphical technologies.",

@@ -71,15 +71,15 @@ Partial Class GameOptions
         Me.ModdingVersionField = New System.Windows.Forms.ComboBox()
         Me.ModdingVersionLabel = New System.Windows.Forms.Label()
         Me.ModdingStatusLabel = New System.Windows.Forms.Label()
+        Me.FlowLayoutPanel7 = New System.Windows.Forms.FlowLayoutPanel()
+        Me.SymbolicModeTrigger = New System.Windows.Forms.CheckBox()
+        Me.SymbolicModeTooltipIcn = New System.Windows.Forms.PictureBox()
         Me.ChangeIconBtn = New System.Windows.Forms.Button()
         Me.GameFolderBrowser = New System.Windows.Forms.FolderBrowserDialog()
         Me.GameIconBrowser = New System.Windows.Forms.OpenFileDialog()
         Me.BottomBtn3 = New System.Windows.Forms.Button()
         Me.BottomBtn1 = New System.Windows.Forms.Button()
         Me.BottomBtn2 = New System.Windows.Forms.Button()
-        Me.SymbolicModeTrigger = New System.Windows.Forms.CheckBox()
-        Me.FlowLayoutPanel7 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.SymbolicModeTooltipIcn = New System.Windows.Forms.PictureBox()
         CType(Me.GameIcon, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GameDataGroup.SuspendLayout()
         Me.TableLayoutPanel1.SuspendLayout()
@@ -368,6 +368,7 @@ Partial Class GameOptions
         Me.NameField.Name = "NameField"
         Me.NameField.Size = New System.Drawing.Size(222, 20)
         Me.NameField.TabIndex = 0
+        Me.NameField.Text = "batata"
         '
         'TableLayoutPanel3
         '
@@ -740,6 +741,41 @@ Partial Class GameOptions
         Me.ModdingStatusLabel.TabIndex = 0
         Me.ModdingStatusLabel.Text = "Estado: Ativada - modo Optiscaler (wilsjo2)"
         '
+        'FlowLayoutPanel7
+        '
+        Me.FlowLayoutPanel7.AutoSize = True
+        Me.FlowLayoutPanel7.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
+        Me.FlowLayoutPanel7.Controls.Add(Me.SymbolicModeTrigger)
+        Me.FlowLayoutPanel7.Controls.Add(Me.SymbolicModeTooltipIcn)
+        Me.FlowLayoutPanel7.Location = New System.Drawing.Point(3, 244)
+        Me.FlowLayoutPanel7.Name = "FlowLayoutPanel7"
+        Me.FlowLayoutPanel7.Size = New System.Drawing.Size(162, 23)
+        Me.FlowLayoutPanel7.TabIndex = 6
+        '
+        'SymbolicModeTrigger
+        '
+        Me.SymbolicModeTrigger.AutoSize = True
+        Me.SymbolicModeTrigger.Enabled = False
+        Me.SymbolicModeTrigger.Location = New System.Drawing.Point(7, 3)
+        Me.SymbolicModeTrigger.Margin = New System.Windows.Forms.Padding(7, 3, 0, 3)
+        Me.SymbolicModeTrigger.Name = "SymbolicModeTrigger"
+        Me.SymbolicModeTrigger.Size = New System.Drawing.Size(139, 17)
+        Me.SymbolicModeTrigger.TabIndex = 5
+        Me.SymbolicModeTrigger.Text = "Modo de Link Simbólico"
+        Me.SymbolicModeTrigger.UseVisualStyleBackColor = True
+        '
+        'SymbolicModeTooltipIcn
+        '
+        Me.SymbolicModeTooltipIcn.Anchor = System.Windows.Forms.AnchorStyles.Right
+        Me.SymbolicModeTooltipIcn.Image = CType(resources.GetObject("SymbolicModeTooltipIcn.Image"), System.Drawing.Image)
+        Me.SymbolicModeTooltipIcn.Location = New System.Drawing.Point(146, 3)
+        Me.SymbolicModeTooltipIcn.Margin = New System.Windows.Forms.Padding(0)
+        Me.SymbolicModeTooltipIcn.Name = "SymbolicModeTooltipIcn"
+        Me.SymbolicModeTooltipIcn.Size = New System.Drawing.Size(16, 16)
+        Me.SymbolicModeTooltipIcn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.SymbolicModeTooltipIcn.TabIndex = 6
+        Me.SymbolicModeTooltipIcn.TabStop = False
+        '
         'ChangeIconBtn
         '
         Me.ChangeIconBtn.Location = New System.Drawing.Point(12, 82)
@@ -787,40 +823,6 @@ Partial Class GameOptions
         Me.BottomBtn2.Text = "Salvar Alterações"
         Me.BottomBtn2.UseVisualStyleBackColor = True
         Me.BottomBtn2.Visible = False
-        '
-        'SymbolicModeTrigger
-        '
-        Me.SymbolicModeTrigger.AutoSize = True
-        Me.SymbolicModeTrigger.Location = New System.Drawing.Point(7, 3)
-        Me.SymbolicModeTrigger.Margin = New System.Windows.Forms.Padding(7, 3, 0, 3)
-        Me.SymbolicModeTrigger.Name = "SymbolicModeTrigger"
-        Me.SymbolicModeTrigger.Size = New System.Drawing.Size(139, 17)
-        Me.SymbolicModeTrigger.TabIndex = 5
-        Me.SymbolicModeTrigger.Text = "Modo de Link Simbólico"
-        Me.SymbolicModeTrigger.UseVisualStyleBackColor = True
-        '
-        'FlowLayoutPanel7
-        '
-        Me.FlowLayoutPanel7.AutoSize = True
-        Me.FlowLayoutPanel7.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
-        Me.FlowLayoutPanel7.Controls.Add(Me.SymbolicModeTrigger)
-        Me.FlowLayoutPanel7.Controls.Add(Me.SymbolicModeTooltipIcn)
-        Me.FlowLayoutPanel7.Location = New System.Drawing.Point(3, 244)
-        Me.FlowLayoutPanel7.Name = "FlowLayoutPanel7"
-        Me.FlowLayoutPanel7.Size = New System.Drawing.Size(162, 23)
-        Me.FlowLayoutPanel7.TabIndex = 6
-        '
-        'SymbolicModeTooltipIcn
-        '
-        Me.SymbolicModeTooltipIcn.Anchor = System.Windows.Forms.AnchorStyles.Right
-        Me.SymbolicModeTooltipIcn.Image = CType(resources.GetObject("SymbolicModeTooltipIcn.Image"), System.Drawing.Image)
-        Me.SymbolicModeTooltipIcn.Location = New System.Drawing.Point(146, 3)
-        Me.SymbolicModeTooltipIcn.Margin = New System.Windows.Forms.Padding(0)
-        Me.SymbolicModeTooltipIcn.Name = "SymbolicModeTooltipIcn"
-        Me.SymbolicModeTooltipIcn.Size = New System.Drawing.Size(16, 16)
-        Me.SymbolicModeTooltipIcn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
-        Me.SymbolicModeTooltipIcn.TabIndex = 6
-        Me.SymbolicModeTooltipIcn.TabStop = False
         '
         'GameOptions
         '
