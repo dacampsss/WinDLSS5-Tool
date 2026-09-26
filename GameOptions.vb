@@ -11,13 +11,13 @@ Public Class GameOptions
   Private Property FormState As Dictionary(Of String, String)
   Private Property NewFormState As New Dictionary(Of String, String)
 
-  ' VALIDATION
+  ' 1. VALIDATION
   Private Function HasExes(path As String) As Boolean
     Dim exeFiles As String() = Directory.GetFiles(path, "*.exe", SearchOption.TopDirectoryOnly)
     Return exeFiles.Length > 0
   End Function
 
-  ' EDITING
+  ' 2. EDITING
   Private Sub EnableEditingMode()
     Me.EditingMode = True
     BottomBtn2.Visible = True
@@ -52,7 +52,7 @@ Public Class GameOptions
     Next
   End Sub
 
-  ' EDITING - VALIDATIONS
+  ' 2.1. EDITING - VALIDATIONS
   Private Sub RegisterFieldChange(sender As Object, e As EventArgs)
     Dim c As Control = CType(sender, Control)
 
@@ -62,7 +62,7 @@ Public Class GameOptions
     Console.WriteLine(NewFormState(c.Name))
   End Sub
 
-  ' EDITING - ACCESSORY
+  ' 2.2. EDITING - ACCESSORY
   Private Function DidFieldChanged(c As Control) As Boolean
     Dim current = c.Text
 
@@ -83,7 +83,7 @@ Public Class GameOptions
     Return False
   End Function
 
-  ' CUSTOM HOOKS
+  ' 3. CUSTOM HOOKS
   Private Sub LocaleFixes()
     Dim formStrings = LocaleHelper.CurrentLocale("GameOptions")
 
@@ -96,7 +96,28 @@ Public Class GameOptions
     End Select
   End Sub
 
-  ' WINDOW EVENTS
+  Private Sub ApplyTooltipHandlers()
+    'For Each control As Control In Utils.GetAllControls(Me)
+    '  If TypeOf control Is PictureBox AndAlso control.Name.Contains("TooltipIcn") Then
+    '    If LocaleHelper.CurrentLocale("GameOptions").ContainsKey($"hardcoded:{control.Name}") Then
+    '      AddHandler control.MouseHover, AddressOf TooltipOn_Event
+    '    End If
+    '  End If
+    'Next
+  End Sub
+
+  Private Sub TooltipOn_Event(sender As Object, e As EventArgs)
+    'Dim c As Control = CType(sender, Control)
+    'Dim tooltipText As String = LocaleHelper.CurrentLocale("GameOptions")($"hardcoded:{c.Name}")
+
+    'If Not String.IsNullOrEmpty(tooltipText) Then
+    '  Dim TooltipWindow As New TooltipSimple(tooltipText)
+    '  Console.WriteLine(tooltipText)
+    '  TooltipWindow.ShowMe()
+    'End If
+  End Sub
+
+  ' 4. WINDOW EVENTS
   Private Sub GameOptions_Load(sender As Object, e As EventArgs) Handles Me.Load
     LocaleHelper.LoadLocale(Me)
     LocaleFixes()
@@ -119,7 +140,8 @@ Public Class GameOptions
       AddHandler field.TextChanged, AddressOf RegisterFieldChange
     Next
 
-    GamePathTooltip.Show()
+    'ApplyTooltipHandlers()
+    'GamePathTooltip.Show()'
   End Sub
 
   Private Sub GameOptions_Resize(sender As Object, e As EventArgs) Handles MyBase.Resize
@@ -127,7 +149,7 @@ Public Class GameOptions
     ModdingDataGroup.Width = Me.Width - 44
   End Sub
 
-  ' COMPONENT EVENTS
+  ' 5. COMPONENT EVENTS
   Private Sub PathBtn_Click(sender As Object, e As EventArgs) Handles PathBtn.Click
     If GameFolderBrowser.ShowDialog() = DialogResult.OK Then
       If HasExes(GameFolderBrowser.SelectedPath) Then
@@ -156,15 +178,17 @@ Public Class GameOptions
     End If
   End Sub
 
-  Private Sub PathTooltipIcn_MouseLeave(sender As Object, e As EventArgs) Handles PathTooltipIcn.MouseLeave
-    'GamePathTooltip.Close()
-  End Sub
+  'Private Sub PathTooltipIcn_MouseLeave(sender As Object, e As EventArgs) Handles PathTooltipIcn.MouseLeave
+  '  'GamePathTooltip.Opacity = 0.0
+  '  'GamePathTooltip.WindowState = FormWindowState.Minimized
+  'End Sub
 
-  Private Sub PathTooltipIcn_MouseEnter(sender As Object, e As EventArgs) Handles PathTooltipIcn.MouseEnter
-    Dim tooltipLocation As Point = PathTooltipIcn.PointToScreen(New Point(0, PathTooltipIcn.Height))
+  'Private Sub PathTooltipIcn_MouseEnter(sender As Object, e As EventArgs) Handles PathTooltipIcn.MouseEnter
+  '  'Dim tooltipLocation As Point = PathTooltipIcn.PointToScreen(New Point(0, PathTooltipIcn.Height))
 
-    GamePathTooltip.Location = tooltipLocation
-    GamePathTooltip.WindowState = FormWindowState.Normal
-    GamePathTooltip.Opacity = 100.0
-  End Sub
+  '  'GamePathTooltip.Location = tooltipLocation
+  '  'GamePathTooltip.WindowState = FormWindowState.Normal
+  '  'GamePathTooltip.Opacity = 100.0
+
+  'End Sub
 End Class

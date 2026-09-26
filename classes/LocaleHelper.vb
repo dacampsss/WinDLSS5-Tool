@@ -47,10 +47,6 @@ Public Class LocaleHelper
     'ApplyLocale(root, localeData)
   End Sub
 
-  Private Shared Sub OokiiLocalize()
-
-  End Sub
-
   ''' <summary>
   ''' Internal method to this class, that treats the locale data as a dictionary and applies it to the controls of a given root control, recursively
   ''' </summary>

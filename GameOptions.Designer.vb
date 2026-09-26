@@ -22,17 +22,18 @@ Partial Class GameOptions
     'Não o modifique usando o editor de códigos.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-    Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(GameOptions))
-    Me.GameIcon = New System.Windows.Forms.PictureBox()
-    Me.GameNameLabel = New System.Windows.Forms.Label()
-    Me.ModStatusLabel = New System.Windows.Forms.Label()
-    Me.GameDataGroup = New System.Windows.Forms.GroupBox()
-    Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-    Me.FlowLayoutPanel3 = New System.Windows.Forms.FlowLayoutPanel()
-    Me.APILabel = New System.Windows.Forms.Label()
-    Me.APITooltipIcn = New System.Windows.Forms.PictureBox()
-    Me.TableLayoutPanel4 = New System.Windows.Forms.TableLayoutPanel()
-    Me.TableLayoutPanel5 = New System.Windows.Forms.TableLayoutPanel()
+        Me.components = New System.ComponentModel.Container()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(GameOptions))
+        Me.GameIcon = New System.Windows.Forms.PictureBox()
+        Me.GameNameLabel = New System.Windows.Forms.Label()
+        Me.ModStatusLabel = New System.Windows.Forms.Label()
+        Me.GameDataGroup = New System.Windows.Forms.GroupBox()
+        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
+        Me.FlowLayoutPanel3 = New System.Windows.Forms.FlowLayoutPanel()
+        Me.APILabel = New System.Windows.Forms.Label()
+        Me.APITooltipIcn = New System.Windows.Forms.PictureBox()
+        Me.TableLayoutPanel4 = New System.Windows.Forms.TableLayoutPanel()
+        Me.TableLayoutPanel5 = New System.Windows.Forms.TableLayoutPanel()
         Me.TargetField = New System.Windows.Forms.ComboBox()
         Me.FlowLayoutPanel5 = New System.Windows.Forms.FlowLayoutPanel()
         Me.TargetLabel = New System.Windows.Forms.Label()
@@ -80,6 +81,7 @@ Partial Class GameOptions
         Me.BottomBtn3 = New System.Windows.Forms.Button()
         Me.BottomBtn1 = New System.Windows.Forms.Button()
         Me.BottomBtn2 = New System.Windows.Forms.Button()
+        Me.ToolTip1 = New System.Windows.Forms.ToolTip(Me.components)
         CType(Me.GameIcon, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GameDataGroup.SuspendLayout()
         Me.TableLayoutPanel1.SuspendLayout()
@@ -447,6 +449,7 @@ Partial Class GameOptions
         Me.PathTooltipIcn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
         Me.PathTooltipIcn.TabIndex = 4
         Me.PathTooltipIcn.TabStop = False
+        Me.ToolTip1.SetToolTip(Me.PathTooltipIcn, "The directory where the main process (.exe file) of the game is located")
         '
         'APIField
         '
@@ -824,6 +827,10 @@ Partial Class GameOptions
         Me.BottomBtn2.UseVisualStyleBackColor = True
         Me.BottomBtn2.Visible = False
         '
+        'ToolTip1
+        '
+        Me.ToolTip1.IsBalloon = True
+        '
         'GameOptions
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -945,4 +952,5 @@ Partial Class GameOptions
     Friend WithEvents SymbolicModeTrigger As CheckBox
     Friend WithEvents FlowLayoutPanel7 As FlowLayoutPanel
     Friend WithEvents SymbolicModeTooltipIcn As PictureBox
+    Friend WithEvents ToolTip1 As ToolTip
 End Class

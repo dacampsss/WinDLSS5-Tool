@@ -28,4 +28,22 @@
       Return standardOutput
     End Using
   End Function
+
+  ''' <summary>
+  ''' Recursively retrieves all controls within a given container control, including nested controls.
+  ''' </summary>
+  ''' <param name="container">Parent container control which may contain nested controls</param>
+  ''' <returns>List of all controls within the container</returns>
+  Shared Function GetAllControls(container As Control) As List(Of Control)
+    Dim allControls As New List(Of Control)()
+
+    For Each child As Control In container.Controls
+      allControls.Add(child)
+      If child.Controls.Count > 0 Then
+        allControls.AddRange(GetAllControls(child))
+      End If
+    Next
+
+    Return allControls
+  End Function
 End Class
