@@ -19,7 +19,14 @@
     "SymbolicModeTrigger": "Symbolic Link Mode",
     "hardcoded:EnterEditing": "Enter Editing Mode",
     "hardcoded:ExitEditing": "Exit Editing Mode",
-    "hardcoded:PathTooltipIcn": "The directory where the main process (.exe file) of the game is located"
+    "AutoBackupTrigger": "Enable backups",
+    "hardcoded:PathTooltipIcn": "The directory where the main process (.exe file) of the game is located",
+    "hardcoded:TargetTooltipIcn": "Select the executable that is the reference process of the game",
+    "hardcoded:APITooltipIcn": "Graphics API used by the game. WinDLSS5 tries to automatically detect it,\n but you can always manually change (eg. if you're installing a wrapper\n like DXVK or dgVoodoo, or the autodetection fails). You can check\n out the right API in the PCGamingWiki website",
+    "hardcoded:ModdingTooltipIcn": "Unofficial DLSS5 modification that will be installed. You can view the\n recommended options above, right after the game name in this window. More details\n for each modding option are available in the Settings window, also accessible\n in the \"modding management\" option from the list",
+    "hardcoded:DgVoodooTooltipIcn": "dgVoodoo is a wrapper that can make in-time translation from a DirectX 9\n or even DX3-8 to DirectX 11 or 12, making it able to use the DLSS5-Feeder method\n to enable DLSS5 even for older games or emulators",
+    "hardcoded:SymbolicModeTooltipIcn": "Symbolic Mode is an (to the time) exclusive feature where WinDLSS5 can\n install a DLSS5 mod inside a game without directly copying mod files to the game's folder,\n but instead creating symbolic links, what means a mod version is downloaded and\n stored just one time, in the local WinDLSS5 folder, and then can be applied to innumerable games",
+    "hardcoded:AutoBackupTooltipIcn": "By enabling this option, WinDLSS5 will create backups inside the game folder\n for the original DLSS files and possible already existent files from other mods like Optiscaler"
   },
   "OokiiDialogs": {
     "WarningModRisks": "We cannot guarantee the safety of the modifications here distributed, specially for the usage in online multiplayer games. It is possible that anticheat systems block the operation of these tools or even punish players for their usage, which runs out of the responsibility of this tool, that have as its goal to distribute, manage and apply non oficcial methods of DLSS 5 activation in PC games that utilize a variety of graphical technologies.",

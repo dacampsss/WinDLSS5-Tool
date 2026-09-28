@@ -101,6 +101,18 @@ Namespace My
                 Me("SymbolicSetupAsDefault") = value
             End Set
         End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("0")>  _
+        Public Property GPUType() As Short
+            Get
+                Return CType(Me("GPUType"),Short)
+            End Get
+            Set
+                Me("GPUType") = value
+            End Set
+        End Property
     End Class
 End Namespace
 

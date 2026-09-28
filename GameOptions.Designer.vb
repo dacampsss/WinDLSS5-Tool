@@ -82,6 +82,9 @@ Partial Class GameOptions
         Me.BottomBtn1 = New System.Windows.Forms.Button()
         Me.BottomBtn2 = New System.Windows.Forms.Button()
         Me.ToolTip1 = New System.Windows.Forms.ToolTip(Me.components)
+        Me.AutoBackupTrigger = New System.Windows.Forms.CheckBox()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.AutoBackupTooltipIcn = New System.Windows.Forms.PictureBox()
         CType(Me.GameIcon, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GameDataGroup.SuspendLayout()
         Me.TableLayoutPanel1.SuspendLayout()
@@ -109,6 +112,7 @@ Partial Class GameOptions
         Me.TableLayoutPanel9.SuspendLayout()
         Me.FlowLayoutPanel7.SuspendLayout()
         CType(Me.SymbolicModeTooltipIcn, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.AutoBackupTooltipIcn, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'GameIcon
@@ -252,6 +256,7 @@ Partial Class GameOptions
         Me.TargetField.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.TargetField.Enabled = False
         Me.TargetField.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.TargetField.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TargetField.FormattingEnabled = True
         Me.TargetField.Items.AddRange(New Object() {"x64", "x86"})
         Me.TargetField.Location = New System.Drawing.Point(85, 3)
@@ -318,6 +323,7 @@ Partial Class GameOptions
         '
         Me.PathField.Dock = System.Windows.Forms.DockStyle.Fill
         Me.PathField.Enabled = False
+        Me.PathField.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.PathField.Location = New System.Drawing.Point(3, 4)
         Me.PathField.Margin = New System.Windows.Forms.Padding(3, 4, 3, 3)
         Me.PathField.Name = "PathField"
@@ -366,6 +372,7 @@ Partial Class GameOptions
         '
         Me.NameField.Dock = System.Windows.Forms.DockStyle.Fill
         Me.NameField.Enabled = False
+        Me.NameField.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.NameField.Location = New System.Drawing.Point(3, 3)
         Me.NameField.Name = "NameField"
         Me.NameField.Size = New System.Drawing.Size(222, 20)
@@ -405,6 +412,7 @@ Partial Class GameOptions
         Me.ArchField.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ArchField.Enabled = False
         Me.ArchField.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.ArchField.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ArchField.FormattingEnabled = True
         Me.ArchField.Items.AddRange(New Object() {"x64", "x86"})
         Me.ArchField.Location = New System.Drawing.Point(85, 3)
@@ -449,7 +457,6 @@ Partial Class GameOptions
         Me.PathTooltipIcn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
         Me.PathTooltipIcn.TabIndex = 4
         Me.PathTooltipIcn.TabStop = False
-        Me.ToolTip1.SetToolTip(Me.PathTooltipIcn, "The directory where the main process (.exe file) of the game is located")
         '
         'APIField
         '
@@ -457,6 +464,7 @@ Partial Class GameOptions
         Me.APIField.Dock = System.Windows.Forms.DockStyle.Fill
         Me.APIField.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.APIField.Enabled = False
+        Me.APIField.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.APIField.FormattingEnabled = True
         Me.APIField.Location = New System.Drawing.Point(140, 55)
         Me.APIField.Name = "APIField"
@@ -532,6 +540,7 @@ Partial Class GameOptions
         Me.DLSSField.Dock = System.Windows.Forms.DockStyle.Fill
         Me.DLSSField.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.DLSSField.Enabled = False
+        Me.DLSSField.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.DLSSField.FormattingEnabled = True
         Me.DLSSField.Location = New System.Drawing.Point(3, 3)
         Me.DLSSField.Name = "DLSSField"
@@ -599,6 +608,7 @@ Partial Class GameOptions
         Me.DgVoodooField.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.DgVoodooField.Enabled = False
         Me.DgVoodooField.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.DgVoodooField.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.DgVoodooField.FormattingEnabled = True
         Me.DgVoodooField.Items.AddRange(New Object() {"x64", "x86"})
         Me.DgVoodooField.Location = New System.Drawing.Point(83, 3)
@@ -677,6 +687,7 @@ Partial Class GameOptions
         Me.ModdingField.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ModdingField.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ModdingField.Enabled = False
+        Me.ModdingField.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ModdingField.FormattingEnabled = True
         Me.ModdingField.Location = New System.Drawing.Point(3, 3)
         Me.ModdingField.Name = "ModdingField"
@@ -717,6 +728,7 @@ Partial Class GameOptions
         Me.ModdingVersionField.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ModdingVersionField.Enabled = False
         Me.ModdingVersionField.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.ModdingVersionField.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ModdingVersionField.FormattingEnabled = True
         Me.ModdingVersionField.Items.AddRange(New Object() {"x64", "x86"})
         Me.ModdingVersionField.Location = New System.Drawing.Point(65, 3)
@@ -750,9 +762,12 @@ Partial Class GameOptions
         Me.FlowLayoutPanel7.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
         Me.FlowLayoutPanel7.Controls.Add(Me.SymbolicModeTrigger)
         Me.FlowLayoutPanel7.Controls.Add(Me.SymbolicModeTooltipIcn)
+        Me.FlowLayoutPanel7.Controls.Add(Me.Label1)
+        Me.FlowLayoutPanel7.Controls.Add(Me.AutoBackupTrigger)
+        Me.FlowLayoutPanel7.Controls.Add(Me.AutoBackupTooltipIcn)
         Me.FlowLayoutPanel7.Location = New System.Drawing.Point(3, 244)
         Me.FlowLayoutPanel7.Name = "FlowLayoutPanel7"
-        Me.FlowLayoutPanel7.Size = New System.Drawing.Size(162, 23)
+        Me.FlowLayoutPanel7.Size = New System.Drawing.Size(297, 23)
         Me.FlowLayoutPanel7.TabIndex = 6
         '
         'SymbolicModeTrigger
@@ -831,6 +846,41 @@ Partial Class GameOptions
         '
         Me.ToolTip1.IsBalloon = True
         '
+        'AutoBackupTrigger
+        '
+        Me.AutoBackupTrigger.AutoSize = True
+        Me.AutoBackupTrigger.Enabled = False
+        Me.AutoBackupTrigger.Location = New System.Drawing.Point(178, 3)
+        Me.AutoBackupTrigger.Margin = New System.Windows.Forms.Padding(7, 3, 0, 3)
+        Me.AutoBackupTrigger.Name = "AutoBackupTrigger"
+        Me.AutoBackupTrigger.Size = New System.Drawing.Size(103, 17)
+        Me.AutoBackupTrigger.TabIndex = 7
+        Me.AutoBackupTrigger.Text = "Habilitar backup"
+        Me.AutoBackupTrigger.UseVisualStyleBackColor = True
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Segoe UI Light", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(165, 0)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Padding = New System.Windows.Forms.Padding(3, 0, 0, 0)
+        Me.Label1.Size = New System.Drawing.Size(3, 21)
+        Me.Label1.TabIndex = 8
+        Me.Label1.TextAlign = System.Drawing.ContentAlignment.TopCenter
+        '
+        'AutoBackupTooltipIcn
+        '
+        Me.AutoBackupTooltipIcn.Anchor = System.Windows.Forms.AnchorStyles.Right
+        Me.AutoBackupTooltipIcn.Image = CType(resources.GetObject("AutoBackupTooltipIcn.Image"), System.Drawing.Image)
+        Me.AutoBackupTooltipIcn.Location = New System.Drawing.Point(281, 3)
+        Me.AutoBackupTooltipIcn.Margin = New System.Windows.Forms.Padding(0)
+        Me.AutoBackupTooltipIcn.Name = "AutoBackupTooltipIcn"
+        Me.AutoBackupTooltipIcn.Size = New System.Drawing.Size(16, 16)
+        Me.AutoBackupTooltipIcn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.AutoBackupTooltipIcn.TabIndex = 9
+        Me.AutoBackupTooltipIcn.TabStop = False
+        '
         'GameOptions
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -890,6 +940,7 @@ Partial Class GameOptions
         Me.FlowLayoutPanel7.ResumeLayout(False)
         Me.FlowLayoutPanel7.PerformLayout()
         CType(Me.SymbolicModeTooltipIcn, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.AutoBackupTooltipIcn, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -953,4 +1004,7 @@ Partial Class GameOptions
     Friend WithEvents FlowLayoutPanel7 As FlowLayoutPanel
     Friend WithEvents SymbolicModeTooltipIcn As PictureBox
     Friend WithEvents ToolTip1 As ToolTip
+    Friend WithEvents Label1 As Label
+    Friend WithEvents AutoBackupTrigger As CheckBox
+    Friend WithEvents AutoBackupTooltipIcn As PictureBox
 End Class

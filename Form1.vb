@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SQLite
 
+
 Public Class Form1
 
   ' CUSTOM HOOKS
@@ -36,6 +37,10 @@ Public Class Form1
     If My.Settings.ReminderModRisks = True Then
       WarningModRisks.ShowDialog()
     End If
+
+    Console.WriteLine($"GPU type is {CStr(GPUDetect.GPUType)}")
+    'Console.WriteLine($"GPU name is {GPUDetect.GPUName()}")
+
   End Sub
 
   ' COMPONENT EVENTS

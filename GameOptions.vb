@@ -1,6 +1,8 @@
 ﻿Imports System.IO
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement.ToolBar
+Imports System.Windows.Forms
+Imports Newtonsoft.Json
 
 
 Public Class GameOptions
@@ -94,27 +96,54 @@ Public Class GameOptions
         'Case 1
         'BottomBtn1.Text = formStrings("hardcoded:AddGame")
     End Select
+
+    ' - TOOLTIPS
+    Dim tooltipStrings = formStrings.ToObject(Of Dictionary(Of String, String))()
+
+    For Each tooltipString As KeyValuePair(Of String, String) In tooltipStrings
+      If tooltipString.Key.Contains("TooltipIcn") Then
+        Dim componentName = tooltipString.Key.Substring(10)
+        Dim content = tooltipString.Value
+        Dim controlsArray As Control() = Me.Controls.Find(componentName, True)
+
+        If controlsArray.Length > 0 Then
+          Dim theControl = controlsArray(0)
+          ToolTip1.SetToolTip(theControl, content)
+        End If
+      End If
+    Next
   End Sub
 
-  Private Sub ApplyTooltipHandlers()
-    'For Each control As Control In Utils.GetAllControls(Me)
-    '  If TypeOf control Is PictureBox AndAlso control.Name.Contains("TooltipIcn") Then
-    '    If LocaleHelper.CurrentLocale("GameOptions").ContainsKey($"hardcoded:{control.Name}") Then
-    '      AddHandler control.MouseHover, AddressOf TooltipOn_Event
-    '    End If
-    '  End If
-    'Next
+  Private Sub OpenFolderSelector(sender As Object, e As EventArgs)
+    If GameFolderBrowser.ShowDialog() = DialogResult.OK Then
+      If HasExes(GameFolderBrowser.SelectedPath) Then
+        PathField.Text = GameFolderBrowser.SelectedPath
+
+        LoadExeFilesToField(GameFolderBrowser.SelectedPath)
+      Else
+        MsgBox("Nenhum executável foi encontrado na pasta. É necessário escolher a pasta contendo o executável do processo principal do jogo.", MsgBoxStyle.Exclamation, "Erro: Pasta Inválida")
+      End If
+    End If
   End Sub
 
-  Private Sub TooltipOn_Event(sender As Object, e As EventArgs)
-    'Dim c As Control = CType(sender, Control)
-    'Dim tooltipText As String = LocaleHelper.CurrentLocale("GameOptions")($"hardcoded:{c.Name}")
+  ' Função para carregar os .exe de uma pasta específica para o ComboBox
+  Private Sub LoadExeFilesToField(folderPath As String)
 
-    'If Not String.IsNullOrEmpty(tooltipText) Then
-    '  Dim TooltipWindow As New TooltipSimple(tooltipText)
-    '  Console.WriteLine(tooltipText)
-    '  TooltipWindow.ShowMe()
-    'End If
+    If Directory.Exists(folderPath) Then
+      Dim exeFiles = Directory.GetFiles(folderPath, "*.exe")
+
+      ' Limpa os itens atuais do ComboBox
+      TargetField.Items.Clear()
+
+      ' Adiciona cada nome de arquivo ao ComboBox
+      For Each exeFile As String In exeFiles
+        TargetField.Items.Add(Path.GetFileName(exeFile))
+      Next
+
+      TargetField.SelectedIndex = 0
+    Else
+      MessageBox.Show("A pasta especificada não existe.")
+    End If
   End Sub
 
   ' 4. WINDOW EVENTS
@@ -140,8 +169,7 @@ Public Class GameOptions
       AddHandler field.TextChanged, AddressOf RegisterFieldChange
     Next
 
-    'ApplyTooltipHandlers()
-    'GamePathTooltip.Show()'
+    AddHandler PathBtn.Click, AddressOf OpenFolderSelector
   End Sub
 
   Private Sub GameOptions_Resize(sender As Object, e As EventArgs) Handles MyBase.Resize
@@ -150,15 +178,6 @@ Public Class GameOptions
   End Sub
 
   ' 5. COMPONENT EVENTS
-  Private Sub PathBtn_Click(sender As Object, e As EventArgs) Handles PathBtn.Click
-    If GameFolderBrowser.ShowDialog() = DialogResult.OK Then
-      If HasExes(GameFolderBrowser.SelectedPath) Then
-        PathField.Text = GameFolderBrowser.SelectedPath
-      Else
-        MsgBox("Nenhum executável foi encontrado na pasta. É necessário escolher a pasta contendo o executável do processo principal do jogo.", MsgBoxStyle.Exclamation, "Erro: Pasta Inválida")
-      End If
-    End If
-  End Sub
 
   Private Sub CloseBtn_Click(sender As Object, e As EventArgs) Handles BottomBtn3.Click
     Me.Close()
