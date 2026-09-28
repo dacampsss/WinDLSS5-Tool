@@ -131,6 +131,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="classes\ArchChecker.vb" />
     <Compile Include="classes\DBHelper.vb" />
     <Compile Include="classes\Game.vb" />
     <Compile Include="classes\GPUDetect.vb" />

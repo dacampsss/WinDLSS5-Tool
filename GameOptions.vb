@@ -114,6 +114,7 @@ Public Class GameOptions
     Next
   End Sub
 
+  ' 3.1. FOLDER SELECTOR
   Private Sub OpenFolderSelector(sender As Object, e As EventArgs)
     If GameFolderBrowser.ShowDialog() = DialogResult.OK Then
       If HasExes(GameFolderBrowser.SelectedPath) Then
@@ -146,6 +147,15 @@ Public Class GameOptions
     End If
   End Sub
 
+  ' 3.2. LOAD GRAPHICS APIS
+  Private Sub LoadApisAsFields()
+    Dim ApiList = GraphicsAPI.GetAll()
+
+    For Each API In ApiList
+      APIField.Items.Add(API.Name)
+    Next
+  End Sub
+
   ' 4. WINDOW EVENTS
   Private Sub GameOptions_Load(sender As Object, e As EventArgs) Handles Me.Load
     LocaleHelper.LoadLocale(Me)
@@ -168,6 +178,8 @@ Public Class GameOptions
     For Each field As Control In Me.FormFields
       AddHandler field.TextChanged, AddressOf RegisterFieldChange
     Next
+
+    LoadApisAsFields()
 
     AddHandler PathBtn.Click, AddressOf OpenFolderSelector
   End Sub
@@ -195,6 +207,19 @@ Public Class GameOptions
         DisableEditingMode()
       End If
     End If
+  End Sub
+
+  Private Sub TargetField_SelectedValueChanged(sender As Object, e As EventArgs) Handles TargetField.SelectedValueChanged
+    Dim path = $"{PathField.Text}\{TargetField.Text}"
+
+    Select Case ArchChecker.GetArch(path)
+      Case "x86"
+        Console.WriteLine("x86")
+        ArchField.SelectedIndex = 1
+      Case "x64"
+        Console.WriteLine("x64")
+        ArchField.SelectedIndex = 0
+    End Select
   End Sub
 
   'Private Sub PathTooltipIcn_MouseLeave(sender As Object, e As EventArgs) Handles PathTooltipIcn.MouseLeave

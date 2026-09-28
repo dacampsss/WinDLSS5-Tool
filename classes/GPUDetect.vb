@@ -7,8 +7,13 @@ Class GPUDetect
     My.Settings.GPUType = gpuType
   End Sub
 
-  Shared Function GPUType(Optional _storeSetting As Boolean = True) As UShort
-    Dim categories As Dictionary(Of String, UShort) = New Dictionary(Of String, UShort) From {
+  ''' <summary>
+  ''' Determines the GPU type based on a predefined dictionary of GPU categories, according to the level of support and performance hit for DLSS5 mods. Optionally stores the determined GPU category.
+  ''' </summary>
+  ''' <param name="_storeSetting">Indicates whether to store the determined GPU category. Default is True.</param>
+  ''' <returns>The determined GPU category as a UShort. 1 is Nvidia Blackwell; 2 is Nvidia RTX 3000/4000; 3 is Other Nvidia; 4 is AMD RX 9000/7000; 5 is Other AMD; 0 is Other; -1 is reserved for advanced setting</returns>
+  Shared Function GPUType(Optional _storeSetting As Boolean = True) As Short
+    Dim categories As Dictionary(Of String, Short) = New Dictionary(Of String, Short) From {
         {"RTX 50", 1},
         {"RTX 30", 2},
         {"RTX 40", 2},
@@ -19,7 +24,7 @@ Class GPUDetect
     }
 
     Dim gpuList As List(Of String) = GPUNames()
-    Dim gpuCategory As UShort
+    Dim gpuCategory As Short
     Dim gpuName
 
     If gpuList.Count > 1 Then
