@@ -1,5 +1,6 @@
-﻿Imports System.Data.SQLite
-
+﻿Imports System.Data.SqlClient
+Imports System.Data.SQLite
+Imports System.Threading.Tasks
 
 Public Class Form1
 
@@ -38,8 +39,9 @@ Public Class Form1
       WarningModRisks.ShowDialog()
     End If
 
-    Console.WriteLine($"GPU type is {CStr(GPUDetect.GPUType)}")
+    'Console.WriteLine($"GPU type is {CStr(GPUDetect.GPUType)}")
     'Console.WriteLine($"GPU name is {GPUDetect.GPUName()}")
+
 
   End Sub
 

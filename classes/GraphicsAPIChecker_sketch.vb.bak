@@ -1,0 +1,246 @@
+﻿Imports System.Runtime.InteropServices
+Imports System.Diagnostics
+Imports System.IO
+
+Public Class GraphicsAPIChecker
+
+  ' DllImport for CreateProcess
+  <DllImport("kernel32.dll", SetLastError:=True, CharSet:=CharSet.Auto, CallingConvention:=CallingConvention.StdCall)>
+  Private Shared Function CreateProcess(
+      ByVal lpApplicationName As String,
+      ByVal lpCommandLine As String,
+      ByVal lpProcessAttributes As IntPtr,
+      ByVal lpThreadAttributes As IntPtr,
+      ByVal bInheritHandles As Boolean,
+      ByVal dwCreationFlags As Integer,
+      ByVal lpEnvironment As IntPtr,
+      ByVal lpCurrentDirectory As String,
+      ByRef lpStartupInfo As STARTUPINFO,
+      ByRef lpProcessInformation As PROCESS_INFORMATION) As Boolean
+  End Function
+
+  ' DllImport for OpenProcess
+  <DllImport("kernel32.dll", SetLastError:=True)>
+  Private Shared Function OpenProcess(ByVal dwDesiredAccess As Integer, ByVal bInheritHandle As Boolean, ByVal dwProcessId As Integer) As IntPtr
+  End Function
+
+  ' DllImport for CloseHandle
+  <DllImport("kernel32.dll", SetLastError:=True)>
+  Private Shared Function CloseHandle(ByVal hObject As IntPtr) As Boolean
+  End Function
+
+  ' DllImport for IsWow64Process
+  <DllImport("kernel32.dll", SetLastError:=True)>
+  Private Shared Function IsWow64Process(ByVal hProcess As IntPtr, ByRef lpSystemInfo As Boolean) As Boolean
+  End Function
+
+  ' DllImport for TerminateProcess
+  <DllImport("kernel32.dll", SetLastError:=True)>
+  Private Shared Function TerminateProcess(ByVal hProcess As IntPtr, ByVal uExitCode As Integer) As Boolean
+  End Function
+
+  ' DllImport for EnumProcessModules
+  <DllImport("psapi.dll", SetLastError:=True)>
+  Private Shared Function EnumProcessModules(ByVal hProcess As IntPtr, ByRef lphModule As IntPtr, ByVal cb As Integer, ByRef cbNeeded As Integer) As Boolean
+  End Function
+
+  ' DllImport for GetModuleBaseName
+  <DllImport("psapi.dll", CharSet:=CharSet.Auto, SetLastError:=True)>
+  Private Shared Function GetModuleBaseName(ByVal hProcess As IntPtr, ByVal hModule As IntPtr, ByVal lpBaseName As String, ByVal nSize As Integer) As Integer
+  End Function
+
+  ' Constants for CreateProcess
+  Private Const CREATE_NO_WINDOW As Integer = &H8000000
+  Private Const PROCESS_QUERY_INFORMATION As Integer = &H400
+  Private Const PROCESS_TERMINATE As Integer = &H1
+
+  ' Structures for CreateProcess
+  <StructLayout(LayoutKind.Sequential)>
+  Public Structure STARTUPINFO
+    Public cb As Integer
+    Public lpReserved As String
+    Public lpDesktop As String
+    Public lpTitle As String
+    Public dwX As Integer
+    Public dwY As Integer
+    Public dwXSize As Integer
+    Public dwYSize As Integer
+    Public dwXCountChars As Integer
+    Public dwYCountChars As Integer
+    Public dwFillAttribute As Integer
+    Public dwFlags As Integer
+    Public wShowWindow As Short
+    Public cbReserved2 As Short
+    Public lpReserved2 As IntPtr
+    Public hStdInput As IntPtr
+    Public hStdOutput As IntPtr
+    Public hStdError As IntPtr
+  End Structure
+
+  <StructLayout(LayoutKind.Sequential)>
+  Public Structure PROCESS_INFORMATION
+    Public hProcess As IntPtr
+    Public hThread As IntPtr
+    Public dwProcessId As Integer
+    Public dwThreadId As Integer
+  End Structure
+
+  ' Method to determine the architecture of the process by its executable path
+  Public Shared Function GetProcessArchitectureFromExecutable(exePath As String) As String
+    Dim si As STARTUPINFO = New STARTUPINFO()
+    Dim pi As PROCESS_INFORMATION = New PROCESS_INFORMATION()
+
+    si.cb = Marshal.SizeOf(si)
+
+    ' Create the process without a window
+    Dim createSuccess As Boolean = CreateProcess(exePath, Nothing, IntPtr.Zero, IntPtr.Zero, False, CREATE_NO_WINDOW, IntPtr.Zero, Nothing, si, pi)
+    If Not createSuccess Then
+      Dim lastError As Integer = Marshal.GetLastWin32Error()
+      Throw New Exception($"Error creating process {exePath}. Error code: {lastError}")
+    End If
+
+    Try
+      ' Wait briefly to allow the process to start
+      System.Threading.Thread.Sleep(100)
+
+      ' Open the process with query information and terminate permissions
+      Dim hProcess As IntPtr = OpenProcess(PROCESS_QUERY_INFORMATION Or PROCESS_TERMINATE, False, pi.dwProcessId)
+      If hProcess = IntPtr.Zero Then
+        Dim lastError As Integer = Marshal.GetLastWin32Error()
+        Throw New Exception($"Error opening process {pi.dwProcessId}. Error code: {lastError}")
+      End If
+
+      Try
+        Dim isWow64 As Boolean
+        If IsWow64Process(hProcess, isWow64) Then
+          If isWow64 Then
+            Return "x86"
+          Else
+            Return "x64"
+          End If
+        Else
+          Dim lastError As Integer = Marshal.GetLastWin32Error()
+          Throw New Exception($"Error determining architecture for process {exePath}. Error code: {lastError}")
+        End If
+      Finally
+        ' Close the process handle
+        CloseHandle(hProcess)
+      End Try
+    Finally
+      ' Terminate the process
+      If Not TerminateProcess(pi.hProcess, 0) Then
+        Dim lastError As Integer = Marshal.GetLastWin32Error()
+        Throw New Exception($"Error terminating process {exePath}. Error code: {lastError}")
+      End If
+      ' Close the process and thread handles
+      CloseHandle(pi.hProcess)
+      CloseHandle(pi.hThread)
+    End Try
+  End Function
+
+  ' Method to determine the graphics API used by the process
+  Public Shared Function GetGraphicsAPI(exePath As String) As String
+    Dim si As STARTUPINFO = New STARTUPINFO()
+    Dim pi As PROCESS_INFORMATION = New PROCESS_INFORMATION()
+
+    si.cb = Marshal.SizeOf(si)
+
+    ' Create the process without a window
+    Dim createSuccess As Boolean = CreateProcess(exePath, Nothing, IntPtr.Zero, IntPtr.Zero, False, CREATE_NO_WINDOW, IntPtr.Zero, Nothing, si, pi)
+    If Not createSuccess Then
+      Dim lastError As Integer = Marshal.GetLastWin32Error()
+      Throw New Exception($"Error creating process {exePath}. Error code: {lastError}")
+    End If
+
+    Try
+      ' Wait briefly to allow the process to start
+      System.Threading.Thread.Sleep(100)
+
+      ' Open the process with query information and terminate permissions
+      Dim hProcess As IntPtr = OpenProcess(PROCESS_QUERY_INFORMATION Or PROCESS_TERMINATE, False, pi.dwProcessId)
+      If hProcess = IntPtr.Zero Then
+        Dim lastError As Integer = Marshal.GetLastWin32Error()
+        Throw New Exception($"Error opening process {pi.dwProcessId}. Error code: {lastError}")
+      End If
+
+      Try
+        Dim moduleHandles(1024) As IntPtr
+        Dim cbNeeded As Integer
+
+        If EnumProcessModules(hProcess, moduleHandles(0), Marshal.SizeOf(GetType(IntPtr)) * moduleHandles.Length, cbNeeded) Then
+          Dim numModules As Integer = cbNeeded \ Marshal.SizeOf(GetType(IntPtr))
+
+          For i As Integer = 0 To numModules - 1
+            Dim baseName As String = New String(" "c, 256)
+            If GetModuleBaseName(hProcess, moduleHandles(i), baseName, baseName.Length) > 0 Then
+              baseName = baseName.Trim()
+
+              ' Check for OpenGL DLL
+              If baseName.StartsWith("opengl32") Then
+                Return "OpenGL"
+              End If
+
+              ' Check for Vulkan DLL
+              If baseName.StartsWith("vulkan-1") Then
+                Return "Vulkan"
+              End If
+
+              ' Check for DirectX 9 DLLs
+              If baseName.StartsWith("d3d9") OrElse baseName.StartsWith("d3dx9") Then
+                Return "DirectX 9"
+              End If
+
+              ' Check for DirectX 10 DLLs
+              If baseName.StartsWith("d3d10") OrElse baseName.StartsWith("d3dx10") Then
+                Return "DirectX 10"
+              End If
+
+              ' Check for DirectX 11 DLLs
+              If baseName.StartsWith("d3d11") OrElse baseName.StartsWith("d3dx11") Then
+                Return "DirectX 11"
+              End If
+
+              ' Check for DirectX 12 DLLs
+              If baseName.StartsWith("d3d12") OrElse baseName.StartsWith("d3dx12") Then
+                Return "DirectX 12"
+              End If
+
+              ' Check for DirectX 3-8 DLLs
+              If baseName.StartsWith("d3d") OrElse baseName.StartsWith("ddraw") Then
+                Return "DirectX 3-8"
+              End If
+
+              ' Check for DXGI DLL
+              If baseName.StartsWith("dxgi") Then
+                Return "DXGI"
+              End If
+
+              ' Check for dxvk (Vulkan wrapped) DLLs
+              If baseName.StartsWith("dxvk") Then
+                Return "Vulkan (dxvk)"
+              End If
+            End If
+          Next
+        Else
+          Dim lastError As Integer = Marshal.GetLastWin32Error()
+          Throw New Exception($"Error enumerating modules for process {exePath}. Error code: {lastError}")
+        End If
+      Finally
+        ' Close the process handle
+        CloseHandle(hProcess)
+      End Try
+    Finally
+      ' Terminate the process
+      If Not TerminateProcess(pi.hProcess, 0) Then
+        Dim lastError As Integer = Marshal.GetLastWin32Error()
+        Throw New Exception($"Error terminating process {exePath}. Error code: {lastError}")
+      End If
+      ' Close the process and thread handles
+      CloseHandle(pi.hProcess)
+      CloseHandle(pi.hThread)
+    End Try
+
+    Return "Unknown"
+  End Function
+
+End Class

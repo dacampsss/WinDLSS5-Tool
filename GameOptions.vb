@@ -220,6 +220,8 @@ Public Class GameOptions
         Console.WriteLine("x64")
         ArchField.SelectedIndex = 0
     End Select
+
+
   End Sub
 
   'Private Sub PathTooltipIcn_MouseLeave(sender As Object, e As EventArgs) Handles PathTooltipIcn.MouseLeave

@@ -75,6 +75,9 @@ Partial Class GameOptions
         Me.FlowLayoutPanel7 = New System.Windows.Forms.FlowLayoutPanel()
         Me.SymbolicModeTrigger = New System.Windows.Forms.CheckBox()
         Me.SymbolicModeTooltipIcn = New System.Windows.Forms.PictureBox()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.AutoBackupTrigger = New System.Windows.Forms.CheckBox()
+        Me.AutoBackupTooltipIcn = New System.Windows.Forms.PictureBox()
         Me.ChangeIconBtn = New System.Windows.Forms.Button()
         Me.GameFolderBrowser = New System.Windows.Forms.FolderBrowserDialog()
         Me.GameIconBrowser = New System.Windows.Forms.OpenFileDialog()
@@ -82,9 +85,6 @@ Partial Class GameOptions
         Me.BottomBtn1 = New System.Windows.Forms.Button()
         Me.BottomBtn2 = New System.Windows.Forms.Button()
         Me.ToolTip1 = New System.Windows.Forms.ToolTip(Me.components)
-        Me.AutoBackupTrigger = New System.Windows.Forms.CheckBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.AutoBackupTooltipIcn = New System.Windows.Forms.PictureBox()
         CType(Me.GameIcon, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GameDataGroup.SuspendLayout()
         Me.TableLayoutPanel1.SuspendLayout()
@@ -794,6 +794,41 @@ Partial Class GameOptions
         Me.SymbolicModeTooltipIcn.TabIndex = 6
         Me.SymbolicModeTooltipIcn.TabStop = False
         '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Segoe UI Light", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(165, 0)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Padding = New System.Windows.Forms.Padding(3, 0, 0, 0)
+        Me.Label1.Size = New System.Drawing.Size(3, 21)
+        Me.Label1.TabIndex = 8
+        Me.Label1.TextAlign = System.Drawing.ContentAlignment.TopCenter
+        '
+        'AutoBackupTrigger
+        '
+        Me.AutoBackupTrigger.AutoSize = True
+        Me.AutoBackupTrigger.Enabled = False
+        Me.AutoBackupTrigger.Location = New System.Drawing.Point(178, 3)
+        Me.AutoBackupTrigger.Margin = New System.Windows.Forms.Padding(7, 3, 0, 3)
+        Me.AutoBackupTrigger.Name = "AutoBackupTrigger"
+        Me.AutoBackupTrigger.Size = New System.Drawing.Size(103, 17)
+        Me.AutoBackupTrigger.TabIndex = 7
+        Me.AutoBackupTrigger.Text = "Habilitar backup"
+        Me.AutoBackupTrigger.UseVisualStyleBackColor = True
+        '
+        'AutoBackupTooltipIcn
+        '
+        Me.AutoBackupTooltipIcn.Anchor = System.Windows.Forms.AnchorStyles.Right
+        Me.AutoBackupTooltipIcn.Image = CType(resources.GetObject("AutoBackupTooltipIcn.Image"), System.Drawing.Image)
+        Me.AutoBackupTooltipIcn.Location = New System.Drawing.Point(281, 3)
+        Me.AutoBackupTooltipIcn.Margin = New System.Windows.Forms.Padding(0)
+        Me.AutoBackupTooltipIcn.Name = "AutoBackupTooltipIcn"
+        Me.AutoBackupTooltipIcn.Size = New System.Drawing.Size(16, 16)
+        Me.AutoBackupTooltipIcn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.AutoBackupTooltipIcn.TabIndex = 9
+        Me.AutoBackupTooltipIcn.TabStop = False
+        '
         'ChangeIconBtn
         '
         Me.ChangeIconBtn.Location = New System.Drawing.Point(12, 82)
@@ -845,41 +880,6 @@ Partial Class GameOptions
         'ToolTip1
         '
         Me.ToolTip1.IsBalloon = True
-        '
-        'AutoBackupTrigger
-        '
-        Me.AutoBackupTrigger.AutoSize = True
-        Me.AutoBackupTrigger.Enabled = False
-        Me.AutoBackupTrigger.Location = New System.Drawing.Point(178, 3)
-        Me.AutoBackupTrigger.Margin = New System.Windows.Forms.Padding(7, 3, 0, 3)
-        Me.AutoBackupTrigger.Name = "AutoBackupTrigger"
-        Me.AutoBackupTrigger.Size = New System.Drawing.Size(103, 17)
-        Me.AutoBackupTrigger.TabIndex = 7
-        Me.AutoBackupTrigger.Text = "Habilitar backup"
-        Me.AutoBackupTrigger.UseVisualStyleBackColor = True
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Segoe UI Light", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(165, 0)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Padding = New System.Windows.Forms.Padding(3, 0, 0, 0)
-        Me.Label1.Size = New System.Drawing.Size(3, 21)
-        Me.Label1.TabIndex = 8
-        Me.Label1.TextAlign = System.Drawing.ContentAlignment.TopCenter
-        '
-        'AutoBackupTooltipIcn
-        '
-        Me.AutoBackupTooltipIcn.Anchor = System.Windows.Forms.AnchorStyles.Right
-        Me.AutoBackupTooltipIcn.Image = CType(resources.GetObject("AutoBackupTooltipIcn.Image"), System.Drawing.Image)
-        Me.AutoBackupTooltipIcn.Location = New System.Drawing.Point(281, 3)
-        Me.AutoBackupTooltipIcn.Margin = New System.Windows.Forms.Padding(0)
-        Me.AutoBackupTooltipIcn.Name = "AutoBackupTooltipIcn"
-        Me.AutoBackupTooltipIcn.Size = New System.Drawing.Size(16, 16)
-        Me.AutoBackupTooltipIcn.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
-        Me.AutoBackupTooltipIcn.TabIndex = 9
-        Me.AutoBackupTooltipIcn.TabStop = False
         '
         'GameOptions
         '
