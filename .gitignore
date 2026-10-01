@@ -366,4 +366,4 @@ FodyWeavers.xsd
 **/tools/diec/**/*
 **/tools/diec
 tools/diec/**/*
-tools/diec
+tools/diec/
