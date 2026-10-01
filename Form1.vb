@@ -42,7 +42,9 @@ Public Class Form1
     'Console.WriteLine($"GPU type is {CStr(GPUDetect.GPUType)}")
     'Console.WriteLine($"GPU name is {GPUDetect.GPUName()}")
 
-
+    Dim vulkanteste As New VulkanGames
+    Dim teste = VulkanGames.IsVulkanGame("Red Dead Redemption 2")
+    Console.WriteLine($"a1 {teste}")
   End Sub
 
   ' COMPONENT EVENTS

@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Tools that will be downloaded in the first setup of application
+**/tools/diec/**/*
+**/tools/diec

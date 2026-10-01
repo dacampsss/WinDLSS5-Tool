@@ -173,6 +173,7 @@
     <Compile Include="classes\LocaleHelper.vb" />
     <Compile Include="classes\Method.vb" />
     <Compile Include="classes\MethodRelease.vb" />
+    <Compile Include="classes\VulkanGames.vb" />
     <Compile Include="GameOptions.Designer.vb">
       <DependentUpon>GameOptions.vb</DependentUpon>
     </Compile>
@@ -185,7 +186,7 @@
     <Compile Include="tooltips\TooltipSimple.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Utils.vb" />
+    <Compile Include="classes\Utils.vb" />
     <Compile Include="ScanningGames.Designer.vb">
       <DependentUpon>ScanningGames.vb</DependentUpon>
     </Compile>
